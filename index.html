@@ -576,6 +576,50 @@ button.mini-prod:active{opacity:.7}
 .row-tap{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;padding:0;color:inherit}
 .row-tap:active{opacity:.55}
 
+/* Deteksi lokasi & peta mini di formulir alamat */
+.loc-status{display:flex;gap:9px;align-items:flex-start;font-size:13px;font-weight:600;line-height:1.5;
+  padding:11px 14px;border-radius:13px;margin:11px 0;background:var(--fill);color:var(--ink)}
+.loc-status svg{width:17px;height:17px;flex:0 0 17px;margin-top:1px}
+.loc-status.ok{background:var(--green-soft);color:var(--green)}
+.loc-status.warn{background:var(--amber-soft);color:var(--amber)}
+.loc-status.busy{background:var(--blue-soft);color:var(--blue)}
+.loc-spin{width:17px;height:17px;flex:0 0 17px;margin-top:1px;border-radius:50%;
+  border:2.5px solid rgba(0,102,214,.25);border-top-color:var(--blue);animation:locSpin .8s linear infinite}
+@keyframes locSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.loc-spin{animation-duration:2.4s}}
+.loc-map{position:relative;height:220px;border-radius:16px;overflow:hidden;border:.5px solid var(--line);
+  background:#e9f0e2;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.loc-map>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.addr-pin{position:absolute;z-index:4;width:36px;height:36px;margin:-34px 0 0 -18px;color:var(--red);
+  pointer-events:none;filter:drop-shadow(0 5px 7px rgba(0,0,0,.30))}
+.addr-pin svg{width:36px;height:36px;display:block}
+.addr-pin::after{content:"";position:absolute;left:50%;bottom:-3px;width:9px;height:9px;margin-left:-4.5px;
+  border-radius:50%;background:rgba(210,31,38,.28);box-shadow:0 0 0 5px rgba(210,31,38,.14)}
+.addr-pin.unset{color:#8e8e93;opacity:.6}
+.addr-pin.unset::after{background:rgba(142,142,147,.3);box-shadow:0 0 0 5px rgba(142,142,147,.14)}
+.map-ctls{position:absolute;z-index:5;right:10px;top:10px;display:flex;flex-direction:column;border-radius:11px;
+  overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.map-ctls button{width:38px;height:38px;background:rgba(255,255,255,.96);color:#1c1c1e;font-size:20px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;line-height:1}
+.map-ctls button+button{border-top:.5px solid rgba(60,60,67,.18)}
+.map-ctls button:active{background:#e9e9ee}
+.map-center{position:absolute;z-index:5;right:10px;bottom:10px;width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,.96);color:var(--red);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px rgba(0,0,0,.20)}
+.map-center svg{width:22px;height:22px}
+.map-center:active{background:#e9e9ee}
+.map-tag{position:absolute;z-index:3;left:10px;bottom:10px;background:rgba(28,28,30,.85);color:#fff;font-size:11px;
+  font-weight:600;padding:6px 10px;border-radius:999px;pointer-events:none;max-width:72%}
+.loc-meta{margin-top:11px;font-size:13px;line-height:1.6;color:var(--muted)}
+.loc-meta b{color:var(--ink);font-weight:700}
+.loc-hint{font-size:12px;color:var(--muted);line-height:1.55;margin:8px 2px 0}
+.coord-line{display:flex;align-items:flex-start;gap:4px;margin-top:3px;font-size:12px;font-weight:600;color:var(--green)}
+.coord-line svg{width:13px;height:13px;flex:0 0 13px;margin-top:2px}
+.appear-dark .loc-status{background:rgba(118,118,128,.24)}
+.appear-dark .loc-status.ok{background:var(--green-soft);color:#7ddb96}
+.appear-dark .loc-status.warn{background:var(--amber-soft);color:#ffb340}
+.appear-dark .loc-status.busy{background:var(--blue-soft);color:#9ecbff}
+
 /* Tampilan gelap pilihan pengguna (preferensi) */
 .screen-wrap{color-scheme:light}
 .screen-wrap.appear-dark{color-scheme:dark;--bg:#000;--card:#1c1c1e;--ink:#fff;--muted:#98989f;
@@ -684,6 +728,7 @@ var I = {
   device:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
   logout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>',
   plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  crosshair:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 2.5v3.5M12 18v3.5M2.5 12H6M18 12h3.5"/></svg>',
   key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.3-8.3M16 7.5l3 3M13.5 10l2.2 2.2"/></svg>',
   heartFill:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5S3.5 15 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3C20.5 15 12 20.5 12 20.5Z"/></svg>'
 };
@@ -808,9 +853,11 @@ var S = {
     dob:'1995-04-12',gender:'Tidak menyebutkan',color:'#d21f26'},
   addresses:[
     {id:1,label:'Rumah',recipient:'Pembeli Contoh',phone:'0812-3456-7890',
-     address:'Jl. Contoh No. 1, Palangka Raya',note:'Pagar hitam, titip satpam bila tidak ada orang',main:true},
+     address:'Jl. Contoh No. 1, Palangka Raya',note:'Pagar hitam, titip satpam bila tidak ada orang',main:true,
+     lat:-2.20850,lng:113.93500,area:'Kec. Jekan Raya, Palangka Raya',locSource:'contoh'},
     {id:2,label:'Kantor',recipient:'Pembeli Contoh',phone:'0812-3456-7890',
-     address:'Jl. Contoh Raya No. 88, Palangka Raya',note:'Resepsionis lantai 1, jam kerja',main:false}
+     address:'Jl. Contoh Raya No. 88, Palangka Raya',note:'Resepsionis lantai 1, jam kerja',main:false,
+     lat:-2.21650,lng:113.90500,area:'Kec. Pahandut, Palangka Raya',locSource:'contoh'}
   ],
   selectedAddressId:1, favBranchId:1,
   prefs:{payGroup:'qris',fulfill:'antar',language:'id',appearance:'terang'},
@@ -1031,6 +1078,149 @@ function mainAddress(){
 }
 function selectedAddress(){
   return S.addresses.filter(function(a){return a.id===S.selectedAddressId})[0] || mainAddress();
+}
+/* ---------- Deteksi lokasi pembeli (formulir alamat) ---------- */
+/* Peta mini adalah gambar gaya peta Palangka Raya (bukan peta sungguhan);
+   koordinat dari geolocation browser adalah koordinat asli perangkat,
+   sedangkan perkiraan kecamatan/kota adalah simulasi dari area contoh. */
+var PKY={lat:-2.21600,lng:113.92000};
+var LOC_ZOOMS=[1,1.6,2.5,4];
+function estimateArea(lat,lng){
+  if(Math.abs(lat-PKY.lat)>0.30||Math.abs(lng-PKY.lng)>0.30) return '';
+  if(lat>-2.165) return (lng<113.900?'Kec. Bukit Batu':'Kec. Rakumpit')+', Palangka Raya';
+  if(lat<-2.265) return 'Kec. Sabangau, Palangka Raya';
+  if(lng<113.888) return 'Kec. Pahandut, Palangka Raya';
+  if(lng>113.955) return 'Kec. Jekan Raya, Palangka Raya';
+  return (lat>-2.216?'Kec. Jekan Raya':'Kec. Pahandut')+', Palangka Raya';
+}
+function coordText(lat,lng){ return lat.toFixed(5)+', '+lng.toFixed(5); }
+function coordLine(a){
+  if(!a||a.lat==null||a.lng==null) return '';
+  return '<br><span class="coord-line">'+I.pinLine+coordText(a.lat,a.lng)
+    +(a.area?' · '+esc(a.area):'')+'</span>';
+}
+function initAddrDraft(a){
+  var ada=a&&a.lat!=null&&a.lng!=null;
+  S._addrDraft={key:a?a.id:'baru',
+    lat:ada?a.lat:null, lng:ada?a.lng:null, area:ada?(a.area||''):'' ,
+    source:ada?(a.locSource||'tersimpan'):null, accuracy:null,
+    status:ada?'saved':'idle',
+    centerLat:ada?a.lat:PKY.lat, centerLng:ada?a.lng:PKY.lng,
+    zoomIdx:1, autoAddress:''};
+}
+function locSpan(d){
+  var spanLng=0.09/LOC_ZOOMS[d.zoomIdx];
+  return {lng:spanLng, lat:spanLng*220/350};
+}
+function pinPos(d){
+  if(d.lat==null) return {x:50,y:50};
+  var sp=locSpan(d);
+  var x=50+(d.lng-d.centerLng)/sp.lng*100;
+  var y=50-(d.lat-d.centerLat)/sp.lat*100;
+  return {x:Math.max(2,Math.min(98,x)), y:Math.max(4,Math.min(96,y))};
+}
+function artTransform(d){
+  var sp=locSpan(d), skala=LOC_ZOOMS[d.zoomIdx]/LOC_ZOOMS[1];
+  var dx=-(d.centerLng-PKY.lng)/sp.lng*350;
+  var dy=(d.centerLat-PKY.lat)/sp.lat*220;
+  /* Di luar area contoh, gambar peta tidak digeser mengikuti koordinat asli. */
+  if(Math.abs(d.centerLat-PKY.lat)>0.30||Math.abs(d.centerLng-PKY.lng)>0.30){ dx=0; dy=0; }
+  return 'translate('+dx.toFixed(1)+' '+dy.toFixed(1)+') translate(175 110) scale('+skala+') translate(-175 -110)';
+}
+function locStatusHtml(d){
+  if(d.status==='detecting')
+    return '<span class="loc-spin" aria-hidden="true"></span><span>Mendeteksi lokasi… izinkan akses lokasi bila browser memintanya.</span>';
+  if(d.status==='success')
+    return I.check+'<span>Lokasi terdeteksi'+(d.accuracy?' (akurasi ±'+Math.round(d.accuracy)+' m)':'')
+      +'. Perkiraan area di bawah peta — periksa, lalu lengkapi alamatnya.</span>';
+  if(d.status==='manual')
+    return I.pinLine+'<span>Titik dipilih manual di peta. Geser pin atau ketuk peta untuk menyesuaikannya.</span>';
+  if(d.status==='saved')
+    return I.pinLine+'<span>Titik lokasi tersimpan untuk alamat ini. Deteksi ulang atau geser pin bila perlu diperbarui.</span>';
+  if(d.status==='denied')
+    return I.info+'<span>Izin lokasi ditolak. Tidak masalah — ketuk peta atau geser pin untuk memilih titik manual, lalu lengkapi alamatnya di bawah.</span>';
+  if(d.status==='timeout')
+    return I.info+'<span>Deteksi lokasi terlalu lama. Coba lagi, atau pilih titik manual dengan mengetuk peta / menggeser pin.</span>';
+  if(d.status==='unavailable')
+    return I.info+'<span>Lokasi tidak tersedia di perangkat/browser ini. Pilih titik manual dengan mengetuk peta / menggeser pin.</span>';
+  return I.pinLine+'<span>Belum ada titik lokasi. Deteksi lokasi saya, atau ketuk peta / geser pin untuk memilih titik manual.</span>';
+}
+function locStatusClass(d){
+  if(d.status==='success'||d.status==='manual'||d.status==='saved') return 'loc-status ok';
+  if(d.status==='detecting') return 'loc-status busy';
+  if(d.status==='denied'||d.status==='timeout'||d.status==='unavailable') return 'loc-status warn';
+  return 'loc-status';
+}
+function locMetaHtml(d){
+  if(d.lat==null) return 'Koordinat: <b>belum dipilih</b>';
+  var h='Koordinat titik: <b>'+coordText(d.lat,d.lng)+'</b>';
+  if(d.area) h+='<br>Perkiraan area (simulasi): <b>'+esc(d.area)+'</b>';
+  else h+='<br>Perkiraan area tidak tersedia — titik di luar area contoh Palangka Raya, lengkapi alamat manual.';
+  return h;
+}
+function applyEstimate(force){
+  var d=S._addrDraft; if(!d||!d.area) return;
+  var ta=document.getElementById('af-address'); if(!ta) return;
+  if(force||!ta.value.trim()||ta.value.trim()===d.autoAddress){
+    ta.value=d.area; d.autoAddress=d.area;
+  }
+}
+function updateLocUI(){
+  var d=S._addrDraft; if(!d) return;
+  var pin=document.getElementById('addr-pin');
+  if(pin){ var pos=pinPos(d); pin.style.left=pos.x+'%'; pin.style.top=pos.y+'%';
+    pin.classList.toggle('unset',d.lat==null); }
+  var art=document.getElementById('map-art');
+  if(art) art.setAttribute('transform',artTransform(d));
+  var luar=Math.abs(d.centerLat-PKY.lat)>0.30||Math.abs(d.centerLng-PKY.lng)>0.30;
+  var labels=document.getElementById('map-labels');
+  if(labels) labels.style.display=luar?'none':'';
+  var tag=document.getElementById('map-tag');
+  if(tag) tag.textContent=luar?'Di luar area peta contoh Palangka Raya':'Peta contoh · Palangka Raya';
+  var st=document.getElementById('loc-status');
+  if(st){ st.className=locStatusClass(d); st.innerHTML=locStatusHtml(d); }
+  var meta=document.getElementById('loc-meta');
+  if(meta) meta.innerHTML=locMetaHtml(d);
+  var btn=document.getElementById('loc-detect-btn');
+  if(btn){ btn.disabled=d.status==='detecting';
+    btn.innerHTML=I.pinLine+(d.status==='detecting'?' Mendeteksi lokasi…':' Deteksi lokasi saya'); }
+  var useEst=document.getElementById('loc-use-est');
+  if(useEst){
+    var ta=document.getElementById('af-address');
+    var tampil=!!d.area&&ta&&ta.value.trim()!==d.area;
+    useEst.style.display=tampil?'':'none';
+  }
+  var hint=document.getElementById('af-address-hint');
+  if(hint){
+    var ta2=document.getElementById('af-address');
+    hint.textContent=(d.area&&ta2&&ta2.value.trim()===d.area)
+      ? 'Alamat di atas perkiraan dari titik peta (simulasi) — tambahkan jalan, nomor rumah, dan RT/RW.'
+      : 'Alamat lengkap tetap bisa diedit manual.';
+  }
+}
+function setPin(lat,lng,source){
+  var d=S._addrDraft; if(!d) return;
+  d.lat=lat; d.lng=lng; d.source=source;
+  d.area=estimateArea(lat,lng);
+  d.status=source==='gps'?'success':'manual';
+  applyEstimate(false);
+  updateLocUI();
+}
+function detectLocation(){
+  var d=S._addrDraft; if(!d||d.status==='detecting') return;
+  if(!navigator.geolocation){ d.status='unavailable'; updateLocUI(); return; }
+  d.status='detecting'; updateLocUI();
+  navigator.geolocation.getCurrentPosition(function(pos){
+    if(S.screen!=='alamatForm'||S._addrDraft!==d) return;
+    d.accuracy=pos.coords.accuracy;
+    d.centerLat=pos.coords.latitude; d.centerLng=pos.coords.longitude;
+    setPin(pos.coords.latitude,pos.coords.longitude,'gps');
+    toast('Lokasi terdeteksi');
+  },function(err){
+    if(S.screen!=='alamatForm'||S._addrDraft!==d) return;
+    d.status=(err&&err.code===1)?'denied':((err&&err.code===3)?'timeout':'unavailable');
+    updateLocUI();
+  },{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
 }
 function payGroupOf(id){ return id==='qris'?'qris':(id==='cod'?'cod':'va'); }
 function payGroupLabel(g){
@@ -1331,6 +1521,7 @@ function scrCheckout(){
             + '<p style="margin:5px 0 0;font-size:13px;color:var(--muted);line-height:1.55">'
             + esc(alamatPilih.recipient)+' · '+esc(alamatPilih.phone)+'<br>'+esc(alamatPilih.address)
             + (alamatPilih.note?'<br>'+esc(alamatPilih.note):'')
+            + coordLine(alamatPilih)
             + '<br>Diantar kurir internal Apotek Alkes · estimasi tiba 45–60 menit dari '+b.name.replace('Apotek Alkes ','')+'</p>'
             + '<button style="color:var(--red);font-weight:700;font-size:13px;padding:6px 0 0" data-act="alamat-pilih-mode">Pilih alamat tersimpan</button></div>'
           : '<div class="card" style="margin-top:13px"><b style="font-size:13.5px">Belum ada alamat tersimpan</b>'
@@ -2241,7 +2432,8 @@ function scrAlamat(){
           + (terpilih?' <span class="badge" style="background:var(--green-soft);color:var(--green)">DIPAKAI</span>':'')+'</h4>'
           + '<button class="mini-btn soft" data-act="alamat-edit" data-id="'+a.id+'">Edit</button></span>'
           + '<p>'+esc(a.recipient)+' · '+esc(a.phone)+'<br>'+esc(a.address)
-          + (a.note?'<br><span style="color:var(--muted)">'+esc(a.note)+'</span>':'')+'</p>'
+          + (a.note?'<br><span style="color:var(--muted)">'+esc(a.note)+'</span>':'')
+          + coordLine(a)+'</p>'
           + '<span style="display:flex;gap:9px;margin-top:12px;flex-wrap:wrap">'
           + (pilih
               ? '<button class="mini-btn red" style="flex:1" data-act="alamat-pilih" data-id="'+a.id+'">Pakai alamat ini</button>'
@@ -2257,20 +2449,87 @@ function scrAlamat(){
   + '<div class="sticky-cta"><button class="btn primary" data-act="alamat-baru">'+I.plus+' Tambah alamat</button></div></div>';
 }
 
+function mapArtSvg(d){
+  var jalan=[
+    'M-10 150 C70 138 150 128 360 104',   /* Jl. G. Obos */
+    'M118 -10 C128 60 138 140 150 230',   /* Jl. Tjilik Riwut */
+    'M-10 196 C90 188 230 182 360 176',   /* Jl. RTA Milono */
+    'M196 -10 C200 60 206 140 214 230',   /* Jl. Diponegoro */
+    'M282 -10 C276 70 272 150 268 230',   /* Jl. Yos Sudarso */
+    'M-10 66 C90 58 240 50 360 40'        /* Jl. Rajawali */
+  ];
+  var casing=jalan.map(function(x){return '<path d="'+x+'" fill="none" stroke="#d9dcd2" stroke-width="11" stroke-linecap="round"/>'}).join('');
+  var isi=jalan.map(function(x){return '<path d="'+x+'" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="round"/>'}).join('');
+  var gerai=[[238,118],[196,86],[150,158]].map(function(g){
+    return '<circle cx="'+g[0]+'" cy="'+g[1]+'" r="6.5" fill="#d21f26" stroke="#fff" stroke-width="1.6"/>'
+      + '<text x="'+g[0]+'" y="'+(g[1]+3)+'" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">+</text>';
+  }).join('');
+  return '<svg viewBox="0 0 350 220" preserveAspectRatio="none" aria-hidden="true">'
+  + '<defs><pattern id="blk" width="27" height="27" patternUnits="userSpaceOnUse">'
+  + '<path d="M27 0H0V27" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4"/></pattern></defs>'
+  + '<rect x="-220" y="-160" width="790" height="540" fill="#e9f0e2"/>'
+  + '<g id="map-art" transform="'+artTransform(d)+'">'
+  + '<rect x="-220" y="-160" width="790" height="540" fill="url(#blk)"/>'
+  + '<ellipse cx="300" cy="34" rx="58" ry="26" fill="#cfe3c2"/>'
+  + '<ellipse cx="86" cy="196" rx="64" ry="24" fill="#cfe3c2"/>'
+  + '<ellipse cx="240" cy="150" rx="34" ry="16" fill="#d8e9cc"/>'
+  + '<path d="M38 -20 C22 50 58 110 40 170 C30 205 44 225 38 240" fill="none" stroke="#b9d6ee" stroke-width="17" stroke-linecap="round"/>'
+  + casing+isi
+  + '<g id="map-labels" font-family="inherit" fill="#7a7a80">'
+  + '<text x="16" y="112" font-size="9" font-weight="600" transform="rotate(84 16 112)">Sungai Kahayan</text>'
+  + '<text x="196" y="112" font-size="9" font-weight="600" transform="rotate(-7 196 112)">Jl. G. Obos</text>'
+  + '<text x="122" y="52" font-size="9" font-weight="600" transform="rotate(82 122 52)">Jl. Tjilik Riwut</text>'
+  + '<text x="216" y="190" font-size="9" font-weight="600" transform="rotate(-2 216 190)">Jl. RTA Milono</text>'
+  + '<text x="288" y="86" font-size="9" font-weight="600" transform="rotate(88 288 86)">Jl. Yos Sudarso</text>'
+  + '<text x="96" y="34" font-size="10" font-weight="700" fill="#5c5c60">Pahandut</text>'
+  + '<text x="232" y="66" font-size="10" font-weight="700" fill="#5c5c60">Jekan Raya</text>'
+  + '<text x="150" y="212" font-size="10" font-weight="700" fill="#5c5c60">Sabangau</text>'
+  + gerai
+  + '</g></g></svg>';
+}
 function scrAlamatForm(){
   var a=S.params.id?S.addresses.filter(function(x){return x.id===S.params.id})[0]:null;
+  if(!S._addrDraft||S._addrDraft.key!==(a?a.id:'baru')) initAddrDraft(a);
+  var d=S._addrDraft;
   var mainDraft=(typeof S._addrMainDraft==='boolean')?S._addrMainDraft:!!(a&&a.main);
+  var pos=pinPos(d);
+  var luar=Math.abs(d.centerLat-PKY.lat)>0.30||Math.abs(d.centerLng-PKY.lng)>0.30;
+  var labelAwal=a?a.label:'';
   return '<div class="fade-in">'+appbar(a?'Edit alamat':'Tambah alamat')
   + '<div class="pad">'
   + '<div class="field"><label for="af-label">Label alamat</label>'
+  + '<div class="chips wrap" id="af-label-chips" style="margin-bottom:9px">'
+  + ['Rumah','Kantor','Lainnya'].map(function(lb){
+      return '<button class="chip'+(labelAwal===lb?' active':'')+'" data-act="addr-label" data-id="'+lb+'">'+lb+'</button>';
+    }).join('')+'</div>'
   + '<input id="af-label" placeholder="Mis. Rumah, Kantor, Kos" value="'+(a?esc(a.label):'')+'"></div>'
   + '<div class="field"><label for="af-recipient">Nama penerima</label>'
   + '<input id="af-recipient" placeholder="Nama penerima" value="'+(a?esc(a.recipient):esc(S.profile.name))+'"></div>'
   + '<div class="field"><label for="af-phone">Nomor ponsel penerima</label>'
   + '<input id="af-phone" inputmode="tel" placeholder="08xx-xxxx-xxxx" value="'+(a?esc(a.phone):esc(S.profile.phone))+'"></div>'
+  + '<div class="field"><label>Titik lokasi pengantaran</label>'
+  + '<button class="btn tinted" id="loc-detect-btn" data-act="loc-detect"'
+  + (d.status==='detecting'?' disabled':'')+'>'+I.pinLine
+  + (d.status==='detecting'?' Mendeteksi lokasi…':' Deteksi lokasi saya')+'</button>'
+  + '<div id="loc-status" class="'+locStatusClass(d)+'" role="status" aria-live="polite">'+locStatusHtml(d)+'</div>'
+  + '<div class="loc-map" id="addr-map" role="application"'
+  + ' aria-label="Peta mini contoh Palangka Raya. Ketuk peta atau geser pin untuk memilih titik lokasi.">'
+  + mapArtSvg(d)
+  + '<div class="addr-pin'+(d.lat==null?' unset':'')+'" id="addr-pin" style="left:'+pos.x+'%;top:'+pos.y+'%">'+I.pin+'</div>'
+  + '<span class="map-tag" id="map-tag">'+(luar?'Di luar area peta contoh Palangka Raya':'Peta contoh · Palangka Raya')+'</span>'
+  + '<span class="map-ctls" data-mapctl="1">'
+  + '<button data-act="loc-zoom-in" aria-label="Perbesar peta">+</button>'
+  + '<button data-act="loc-zoom-out" aria-label="Perkecil peta">−</button></span>'
+  + '<button class="map-center" data-mapctl="1" data-act="loc-center" aria-label="Pusatkan ke lokasi saya">'+I.crosshair+'</button>'
+  + '</div>'
+  + '<div class="loc-meta" id="loc-meta">'+locMetaHtml(d)+'</div>'
+  + '<button class="mini-btn soft" id="loc-use-est" data-act="loc-use-estimate" style="display:none;margin-top:9px">Pakai perkiraan area ini</button>'
+  + '<p class="loc-hint">Ketuk peta atau geser pin untuk menyesuaikan titik. Koordinat tersimpan bersama alamat supaya kurir internal mudah menemukan tujuan.</p>'
+  + '</div>'
   + '<div class="field"><label for="af-address">Alamat lengkap</label>'
-  + '<textarea id="af-address" rows="3" placeholder="Jalan, nomor rumah, RT/RW, kelurahan, kota">'+(a?esc(a.address):'')+'</textarea></div>'
-  + '<div class="field"><label for="af-note">Catatan untuk kurir (opsional)</label>'
+  + '<textarea id="af-address" rows="3" placeholder="Jalan, nomor rumah, RT/RW, kelurahan, kota">'+(a?esc(a.address):'')+'</textarea>'
+  + '<p class="loc-hint" id="af-address-hint">Alamat lengkap tetap bisa diedit manual.</p></div>'
+  + '<div class="field"><label for="af-note">Patokan / catatan untuk kurir (opsional)</label>'
   + '<input id="af-note" placeholder="Mis. pagar hitam, titip satpam" value="'+(a?esc(a.note):'')+'"></div>'
   + '<div class="group"><div class="list-row"><span class="set-ic" style="background:#248a3d">'+I.pinLine+'</span>'
   + '<span class="row-main">Jadikan alamat utama<small>Terpilih otomatis saat checkout</small></span>'
@@ -2890,7 +3149,7 @@ function renderSidebar(){
     + '<div class="side-h">Alur Fase 1 yang bisa dicoba</div><ul class="flow-list">'
     + '<li>Pembeli: katalog (stok per gerai dari Odoo) → keranjang satu gerai → checkout ambil/diantar, ongkir & total → QRIS/VA/bayar di tempat → lacak status</li>'
     + '<li>Obat wajib resep: tampil berpenanda, tombol keranjang nonaktif di v1.0</li>'
-    + '<li>Personalisasi akun: edit profil → alamat utama terhubung checkout → gerai favorit 27 gerai → preferensi & notifikasi → ganti nomor OTP → beranda Untukmu</li>'
+    + '<li>Personalisasi akun: edit profil → tambah/edit alamat dengan deteksi lokasi & pin peta (koordinat tersimpan, tampil di daftar alamat & checkout) → alamat utama terhubung checkout → gerai favorit 27 gerai → preferensi & notifikasi → ganti nomor OTP → beranda Untukmu</li>'
     + '<li>Pengingat beli ulang: Notifikasi → ketuk baris Pengingat (atau Akun → Pengingat beli ulang) → tambah dari riwayat/katalog → atur interval, hari sebelum habis & jam → contoh notifikasi mengikuti pengaturan</li>'
     + '<li>Pengelola menugaskan kurir → kurir internal mengantar → catat tunai → setoran diverifikasi pengelola</li>'
     + '<li>Pengelola: akun kurir, data dasar gerai, refund manual</li>'
@@ -3019,7 +3278,10 @@ document.addEventListener('click',function(e){
       productIds:Object.keys(S.cart).map(function(k){return +k}),
       total:cartTotal()+ongkir(), status:'proses', fulfill:S.fulfill,
       method:PAYMENTS.filter(function(p){return p.id===S.pay})[0].name,
-      addr:(S.fulfill==='antar'&&selectedAddress())?selectedAddress().label+' — '+selectedAddress().address:'',
+      addr:(S.fulfill==='antar'&&selectedAddress())
+        ? selectedAddress().label+' — '+selectedAddress().address
+          +(selectedAddress().lat!=null?' ('+coordText(selectedAddress().lat,selectedAddress().lng)+')':'')
+        : '',
       branch:branch(S.branchId).name, step:1};
     if(S.pay==='cod'){
       S.orders.unshift(order); S.cart={};
@@ -3294,12 +3556,32 @@ document.addEventListener('click',function(e){
     toast('Profil tersimpan');
     back();
   }
-  else if(act==='alamat-baru'){ S._addrMainDraft=S.addresses.length===0; go('alamatForm',{}); }
+  else if(act==='alamat-baru'){
+    S._addrMainDraft=S.addresses.length===0; initAddrDraft(null); go('alamatForm',{});
+  }
   else if(act==='alamat-edit'){
     var ea=S.addresses.filter(function(x){return x.id===+id})[0];
     S._addrMainDraft=!!(ea&&ea.main);
+    initAddrDraft(ea);
     go('alamatForm',{id:+id});
   }
+  else if(act==='addr-label'){
+    var inp=document.getElementById('af-label');
+    if(inp){ inp.value=(id==='Lainnya')?'':id; if(id==='Lainnya') inp.focus(); }
+    document.querySelectorAll('#af-label-chips .chip').forEach(function(el){
+      el.classList.toggle('active',el.getAttribute('data-id')===id);
+    });
+  }
+  else if(act==='loc-detect'||act==='loc-center'){ detectLocation(); }
+  else if(act==='loc-zoom-in'||act==='loc-zoom-out'){
+    var zd=S._addrDraft;
+    if(zd){
+      zd.zoomIdx=Math.max(0,Math.min(LOC_ZOOMS.length-1,
+        zd.zoomIdx+(act==='loc-zoom-in'?1:-1)));
+      updateLocUI();
+    }
+  }
+  else if(act==='loc-use-estimate'){ applyEstimate(true); updateLocUI(); }
   else if(act==='addr-main-toggle'){
     S._addrMainDraft=!S._addrMainDraft;
     t.classList.toggle('on',S._addrMainDraft);
@@ -3314,20 +3596,26 @@ document.addEventListener('click',function(e){
     if(!lb||!rc||!ad){ toast('Label, penerima, dan alamat wajib diisi'); return; }
     if(ph.replace(/\D/g,'').length<9){ toast('Nomor ponsel penerima belum benar'); return; }
     var isMain=!!S._addrMainDraft;
+    var ld=S._addrDraft;
+    var titik=(ld&&ld.lat!=null&&ld.lng!=null)
+      ? {lat:+ld.lat.toFixed(6),lng:+ld.lng.toFixed(6),area:ld.area||'',locSource:ld.source||'manual'}
+      : {lat:null,lng:null,area:'',locSource:null};
     if(isMain) S.addresses.forEach(function(x){x.main=false});
     if(id){
       var cur=S.addresses.filter(function(x){return x.id===+id})[0];
       if(cur){ cur.label=lb; cur.recipient=rc; cur.phone=ph; cur.address=ad; cur.note=nt; cur.main=isMain;
+        cur.lat=titik.lat; cur.lng=titik.lng; cur.area=titik.area; cur.locSource=titik.locSource;
         if(isMain) S.selectedAddressId=cur.id; }
-      toast('Alamat "'+lb+'" tersimpan');
+      toast('Alamat "'+lb+'" tersimpan'+(titik.lat!=null?' beserta titik lokasinya':''));
     } else {
       var nid=S.addresses.reduce(function(m,x){return Math.max(m,x.id)},0)+1;
-      S.addresses.push({id:nid,label:lb,recipient:rc,phone:ph,address:ad,note:nt,main:isMain});
+      S.addresses.push({id:nid,label:lb,recipient:rc,phone:ph,address:ad,note:nt,main:isMain,
+        lat:titik.lat,lng:titik.lng,area:titik.area,locSource:titik.locSource});
       if(isMain||S.addresses.length===1) S.selectedAddressId=nid;
-      toast('Alamat "'+lb+'" ditambahkan');
+      toast('Alamat "'+lb+'" ditambahkan'+(titik.lat!=null?' beserta titik lokasinya':''));
     }
     if(!mainAddress()&&S.addresses.length) S.addresses[0].main=true;
-    S._addrMainDraft=null;
+    S._addrMainDraft=null; S._addrDraft=null;
     back();
   }
   else if(act==='alamat-main'){
@@ -3436,6 +3724,7 @@ document.addEventListener('click',function(e){
       if(wasMain&&S.addresses.length) S.addresses[0].main=true;
       if(!S.addresses.filter(function(x){return x.id===S.selectedAddressId}).length)
         S.selectedAddressId=S.addresses.length?mainAddress().id:0;
+      S._addrDraft=null;
       toast('Alamat dihapus');
       back();
     } else if(va==='delete-reminder'){
@@ -3466,10 +3755,12 @@ document.addEventListener('click',function(e){
       dob:'1995-04-12',gender:'Tidak menyebutkan',color:'#d21f26'};
     S.addresses=[
       {id:1,label:'Rumah',recipient:'Pembeli Contoh',phone:'0812-3456-7890',
-       address:'Jl. Contoh No. 1, Palangka Raya',note:'Pagar hitam, titip satpam bila tidak ada orang',main:true},
+       address:'Jl. Contoh No. 1, Palangka Raya',note:'Pagar hitam, titip satpam bila tidak ada orang',main:true,
+     lat:-2.20850,lng:113.93500,area:'Kec. Jekan Raya, Palangka Raya',locSource:'contoh'},
       {id:2,label:'Kantor',recipient:'Pembeli Contoh',phone:'0812-3456-7890',
-       address:'Jl. Contoh Raya No. 88, Palangka Raya',note:'Resepsionis lantai 1, jam kerja',main:false}];
-    S.selectedAddressId=1; S.favBranchId=1; S.branchId=1;
+       address:'Jl. Contoh Raya No. 88, Palangka Raya',note:'Resepsionis lantai 1, jam kerja',main:false,
+     lat:-2.21650,lng:113.90500,area:'Kec. Pahandut, Palangka Raya',locSource:'contoh'}];
+    S.selectedAddressId=1; S.favBranchId=1; S.branchId=1; S._addrDraft=null;
     S.reminders=[
       {id:1,productId:2,startDate:isoOffset(-24),intervalDays:30,daysBefore:3,time:'08:00',active:true,source:'Riwayat pesanan'},
       {id:2,productId:13,startDate:isoOffset(-9),intervalDays:30,daysBefore:5,time:'19:00',active:true,source:'Katalog'}];
@@ -3482,7 +3773,36 @@ document.addEventListener('click',function(e){
     goRoot('akun');
   }
 });
+/* Ketuk peta / geser pin: perbarui titik langsung di DOM supaya isian
+   formulir alamat tidak hilang karena render ulang. */
+var mapDragging=false;
+function movePinFromEvent(e,map){
+  var d=S._addrDraft; if(!d) return;
+  var r=map.getBoundingClientRect();
+  var fx=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+  var fy=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));
+  var sp=locSpan(d);
+  var lng=d.centerLng+(fx-0.5)*sp.lng;
+  var lat=d.centerLat-(fy-0.5)*(sp.lng*r.height/r.width);
+  setPin(lat,lng,'manual');
+}
+document.addEventListener('pointerdown',function(e){
+  if(!e.target.closest) return;
+  var map=e.target.closest('#addr-map');
+  if(!map||e.target.closest('[data-mapctl]')) return;
+  mapDragging=true;
+  movePinFromEvent(e,map);
+  e.preventDefault();
+});
+document.addEventListener('pointermove',function(e){
+  if(!mapDragging) return;
+  var map=document.getElementById('addr-map');
+  if(map){ movePinFromEvent(e,map); e.preventDefault(); }
+});
+document.addEventListener('pointerup',function(){ mapDragging=false; });
+document.addEventListener('pointercancel',function(){ mapDragging=false; });
 document.addEventListener('input',function(e){
+  if(e.target.id==='af-address'){ updateLocUI(); }
   if(e.target.id==='gerai-search'){
     S.geraiQuery=e.target.value;
     var gpos=e.target.selectionStart;
