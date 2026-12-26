@@ -972,7 +972,7 @@ var SCREEN_TITLES={beranda:'Beranda',katalog:'Katalog',produk:'Detail produk',ca
   geraiFavorit:'Gerai favorit',preferensi:'Preferensi',notifikasi:'Notifikasi',keamanan:'Keamanan',
   gantiNomor:'Ganti nomor',perangkat:'Perangkat',personalisasiBeranda:'Personalisasi beranda',
   pengingat:'Pengingat',pengingatPilih:'Pilih produk',pengingatForm:'Atur pengingat',
-  keluar:'Keluar',akunHapus:'Akun dihapus',adminToko:'Admin Toko',adminPusat:'Admin Pusat',odoo:'Odoo'};
+  keluar:'Keluar',akunHapus:'Akun dihapus',adminToko:'Super Admin',adminPusat:'Super Admin',odoo:'Odoo'};
 function backLabel(){
   var prev=S.history[S.history.length-1];
   return prev ? (SCREEN_TITLES[prev.screen]||'Kembali') : 'Beranda';
@@ -1894,18 +1894,18 @@ function scrAkun(){
   + '<span class="chev" style="display:flex;width:18px;height:18px">'+I.chev+'</span></button>'
   + '</div>'
   + '<div class="sec-head"><h3>Mode demo — peran Fase 1</h3></div>'
-  + '<p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 12px">Kamu sedang melihat aplikasi sebagai <b style="color:var(--ink)">Pembeli</b>. Fase 1 (v1.0) juga mencakup kurir internal dan satu akun pengelola operasional terbatas; Odoo adalah sistem existing klien.</p>'
+  + '<p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 12px">Kamu sedang melihat aplikasi sebagai <b style="color:var(--ink)">Pembeli</b>. Fase 1 (v1.0) juga mencakup kurir internal dan satu akun Super Admin; Odoo adalah sistem existing klien.</p>'
   + '<button class="card branch-card" data-act="go" data-to="kurir" style="outline:1.5px dashed rgba(210,31,38,.4);margin-bottom:11px">'
   + '<span class="branch-ic">'+I.truck+'</span>'
   + '<span style="flex:1"><h4>Kurir Internal — halaman web</h4><p>Login kurir, tugas antar, status pengantaran, pencatatan uang tunai & setoran.</p></span>'
   + '<span style="color:#c3c7ce;width:20px;height:20px">'+I.chev+'</span></button>'
   + '<button class="card branch-card" data-act="go" data-to="pengelola" style="outline:1.5px dashed rgba(60,60,67,.3);margin-bottom:11px">'
   + '<span class="branch-ic" style="background:var(--ink);color:#fff">'+I.chart+'</span>'
-  + '<span style="flex:1"><h4>Pengelola Operasional (terbatas)</h4><p>Satu akun admin operasional: tugaskan kurir, akun kurir, data dasar gerai, setoran tunai, refund manual.</p></span>'
+  + '<span style="flex:1"><h4>Super Admin</h4><p>Satu akun admin operasional: tugaskan kurir, akun kurir, data dasar gerai, setoran tunai, refund manual.</p></span>'
   + '<span style="color:#c3c7ce;width:20px;height:20px">'+I.chev+'</span></button>'
   + '<button class="card branch-card" data-act="go" data-to="konsultasi" style="outline:1.5px dashed rgba(60,60,67,.3);margin-bottom:11px;opacity:.85">'
   + '<span class="branch-ic" style="background:var(--fill);color:var(--muted)">'+I.lock+'</span>'
-  + '<span style="flex:1"><h4>Versi 2.0 — terkunci</h4><p>Konsultasi dokter internal, tebus resep, booking layanan, panel Admin Pusat/Toko lengkap, laporan keuangan.</p></span>'
+  + '<span style="flex:1"><h4>Versi 2.0 — terkunci</h4><p>Konsultasi dokter internal, tebus resep, booking layanan, laporan keuangan.</p></span>'
   + '<span class="v2-badge" style="position:static;transform:none">VERSI 2.0</span></button>'
   + '<button class="card branch-card" data-act="go" data-to="odoo" style="outline:1.5px dashed rgba(113,75,103,.45)">'
   + '<span class="branch-ic" style="background:#714b67;color:#fff">'+I.box+'</span>'
@@ -1917,7 +1917,7 @@ function scrAkun(){
   + '</div></div>';
 }
 
-/* ================= Peran: Pembeli / Admin Toko / Admin Pusat / Odoo ================= */
+/* ================= Peran: Pembeli / staf gerai di Odoo / Super Admin / Odoo ================= */
 function roleSwitcher(active, hideOdoo){
   var roles=[['beranda','Pembeli'],['kurir','Kurir Internal'],['pengelola','Pengelola']];
   return '<div class="pad" style="padding-bottom:0">'
@@ -1946,7 +1946,7 @@ function adminOrderCard(o, canProcess){
         ? '<button class="mini-btn red" data-act="admin-advance" data-id="'+o.id+'">'
           + (o.status==='baru'?'Siapkan':o.status==='disiapkan'?'Tandai siap':'Selesaikan')+'</button>'
         : '<span style="font-size:11.5px;color:var(--muted);text-align:right">Sales Order di Odoo ✓'
-          + (canProcess?'':'<br>diproses Admin Toko cabang ini')+'</span>')
+          + (canProcess?'':'<br>diproses staf gerai di Odoo cabang ini')+'</span>')
     + '</span></div>';
 }
 function barsHtml(vals, labels){
@@ -1955,7 +1955,7 @@ function barsHtml(vals, labels){
   }).join('')+'</div>';
 }
 
-/* ---------- Admin Toko: hanya satu cabang ---------- */
+/* ---------- staf gerai di Odoo: hanya satu cabang ---------- */
 function scrAdminToko(){
   var b=branch(1), tab=S.tokoTab;
   var orders=S.adminOrders.filter(function(o){return o.branchId===b.id});
@@ -1963,11 +1963,11 @@ function scrAdminToko(){
   var menunggu=resep.filter(function(r){return r.status==='menunggu'}).length;
   var bookings=S.adminBookings.filter(function(x){return x.branchId===b.id});
   var menipis=PRODUCTS.filter(function(p){return stockOf(p.id,b.id)<10}).length;
-  var head='<div class="fade-in">'+navTop('Admin Toko',backBtn(),'<span class="badge promo">DEMO</span>')
-    + largeHead('Admin Toko', b.name+' — hanya cabang ini.')
+  var head='<div class="fade-in">'+navTop('staf gerai di Odoo',backBtn(),'<span class="badge promo">DEMO</span>')
+    + largeHead('staf gerai di Odoo', b.name+' — hanya cabang ini.')
     + roleSwitcher('adminToko')
     + '<div class="pad" style="padding-bottom:8px">'
-    + '<div class="scope-banner toko">'+I.store+'<span><b>'+b.name+'</b> — akun Admin Toko terikat ke cabang ini saja. '
+    + '<div class="scope-banner toko">'+I.store+'<span><b>'+b.name+'</b> — akun staf gerai di Odoo terikat ke cabang ini saja. '
     + 'Pesanan, resep, stok, booking, dan laporan yang tampil hanya milik cabang ini; cabang lain tidak terlihat.</span></div>'
     + '<div class="stat-grid">'
     + '<div class="stat"><small>Pesanan masuk cabang ini</small><b>'+orders.length+'</b><span class="delta">dari aplikasi pembeli</span></div>'
@@ -1982,7 +1982,7 @@ function scrAdminToko(){
     + '<div class="pad" style="padding-top:6px">';
   var body='';
   if(tab==='pesanan'){
-    body='<p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 12px">Pesanan pembeli yang masuk ke cabang ini. Setiap pesanan sudah tercatat di Odoo sebagai Sales Order; Admin Toko menyiapkan dan menyerahkannya.</p>'
+    body='<p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 12px">Pesanan pembeli yang masuk ke cabang ini. Setiap pesanan sudah tercatat di Odoo sebagai Sales Order; staf gerai di Odoo menyiapkan dan menyerahkannya.</p>'
       + orders.map(function(o){return adminOrderCard(o,true)}).join('');
   } else if(tab==='resep'){
     body=resep.map(function(r){
@@ -1996,7 +1996,7 @@ function scrAdminToko(){
           : '<p style="margin-top:8px;font-size:12px">'+(r.status==='disetujui'?'Diverifikasi apoteker cabang ini · stok ter-reserved di Odoo':'Ditolak · pembeli diberi tahu alasannya')+'</p>')
       + '</div>';
     }).join('')
-    + '<p style="font-size:12px;color:var(--muted);line-height:1.6">Hanya resep yang ditebus di cabang ini yang masuk antrean. Resep cabang lain diverifikasi Admin Toko cabang masing-masing.</p>';
+    + '<p style="font-size:12px;color:var(--muted);line-height:1.6">Hanya resep yang ditebus di cabang ini yang masuk antrean. Resep cabang lain diverifikasi staf gerai di Odoo cabang masing-masing.</p>';
   } else if(tab==='stok'){
     var rows=PRODUCTS.slice(0,10).map(function(p,i){
       var st=stockOf(p.id,b.id);
@@ -2030,25 +2030,25 @@ function scrAdminToko(){
          ['Layanan kesehatan',rp(2500000)],['Refund bulan ini',rp(120000)]].map(function(r){
           return '<div class="sum-row" style="padding:11px 0;border-bottom:1px solid var(--line)"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>';
         }).join('') + '</div>'
-      + '<p style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px">Laporan gabungan 27 cabang hanya bisa dilihat Admin Pusat.</p>';
+      + '<p style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px">Laporan gabungan 27 cabang hanya bisa dilihat Super Admin.</p>';
   }
   return head+body+'</div></div>';
 }
 
-/* ---------- Admin Pusat: semua 27 cabang ---------- */
+/* ---------- Super Admin: semua 27 cabang ---------- */
 function scrAdminPusat(){
   var tab=S.pusatTab;
   var menunggu=S.adminResep.filter(function(r){return r.status==='menunggu'}).length;
-  var head='<div class="fade-in">'+navTop('Admin Pusat',backBtn(),'<span class="badge" style="background:var(--ink);color:#fff">DEMO</span>')
-    + largeHead('Admin Pusat','Apotek Alkes — semua 27 cabang.')
+  var head='<div class="fade-in">'+navTop('Super Admin',backBtn(),'<span class="badge" style="background:var(--ink);color:#fff">DEMO</span>')
+    + largeHead('Super Admin','Apotek Alkes — semua 27 cabang.')
     + roleSwitcher('adminPusat')
     + '<div class="pad" style="padding-bottom:8px">'
     + '<div class="scope-banner pusat">'+I.chart+'<span><b>Apotek Alkes (pusat)</b> — melihat dan mengelola <b>semua 27 cabang</b>: '
-    + 'master produk & harga dari Odoo, laporan keuangan gabungan, cabang, promo, dan akun Admin Toko. Pemrosesan pesanan tetap di Admin Toko tiap cabang.</span></div>'
+    + 'master produk & harga dari Odoo, laporan keuangan gabungan, cabang, promo, dan akun staf gerai di Odoo. Pemrosesan pesanan tetap di staf gerai di Odoo tiap cabang.</span></div>'
     + '<div class="stat-grid">'
     + '<div class="stat"><small>Pesanan hari ini · 27 cabang</small><b>128</b><span class="delta">▲ 12% dari kemarin</span></div>'
     + '<div class="stat"><small>Pendapatan hari ini · gabungan</small><b>Rp18,4 jt</b><span class="delta">▲ 8% dari kemarin</span></div>'
-    + '<div class="stat"><small>Resep menunggu · semua cabang</small><b>'+menunggu+'</b><span class="delta" style="color:var(--amber)">dikerjakan Admin Toko</span></div>'
+    + '<div class="stat"><small>Resep menunggu · semua cabang</small><b>'+menunggu+'</b><span class="delta" style="color:var(--amber)">dikerjakan staf gerai di Odoo</span></div>'
     + '<div class="stat"><small>SKU stok menipis · 27 cabang</small><b>23</b><span class="delta" style="color:var(--red)">perlu restock</span></div>'
     + '</div></div>'
     + '<div class="admin-tabs">'
@@ -2060,7 +2060,7 @@ function scrAdminPusat(){
   if(tab==='ringkasan'){
     body='<div class="sec-head" style="margin-top:2px"><h3>Pesanan terbaru — semua cabang</h3></div>'
       + S.adminOrders.map(function(o){return adminOrderCard(o,false)}).join('')
-      + '<p style="font-size:12px;color:var(--muted);line-height:1.6">Admin Pusat memantau; yang menyiapkan pesanan adalah Admin Toko di cabang tujuan.</p>';
+      + '<p style="font-size:12px;color:var(--muted);line-height:1.6">Super Admin memantau; yang menyiapkan pesanan adalah staf gerai di Odoo di cabang tujuan.</p>';
   } else if(tab==='master'){
     var rows=PRODUCTS.slice(0,10).map(function(p){
       var total=BRANCHES.reduce(function(a,bb){return a+stockOf(p.id,bb.id)},0)*3;
@@ -2087,20 +2087,20 @@ function scrAdminPusat(){
       + '<div style="height:12px"></div>'
       + '<button class="btn ghost" data-act="toast" data-msg="Laporan gabungan diekspor (simulasi prototype)">Ekspor laporan keuangan gabungan</button>';
   } else if(tab==='cabang'){
-    body='<p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 12px">Kelola cabang dan akun Admin Toko-nya. Menampilkan 8 dari 27 cabang (data contoh).</p>'
+    body='<p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 12px">Kelola cabang dan akun staf gerai di Odoo-nya. Menampilkan 8 dari 27 cabang (data contoh).</p>'
       + BRANCHES.map(function(bb,i){
           var slug=bb.name.replace('Apotek Alkes ','').toLowerCase().replace(/[^a-z]+/g,'.');
           return '<div class="hist-card"><span style="display:flex;justify-content:space-between;gap:10px;align-items:center">'
           + '<h4>'+bb.name+'</h4>'+(bb.open?statusPill('selesai'):statusPill('batal'))+'</span>'
-          + '<p>'+bb.addr+'<br>Akun Admin Toko: admin.'+slug+' · '+(bb.open?'aktif':'nonaktif jam tutup')
+          + '<p>'+bb.addr+'<br>Akun staf gerai di Odoo: admin.'+slug+' · '+(bb.open?'aktif':'nonaktif jam tutup')
           + '<br>Pesanan hari ini: '+(9+((i*7)%14))+' · Pendapatan hari ini: Rp'+(1.2+((i*37)%18)/10).toFixed(1).replace('.',',')+' jt (contoh)</p>'
           + '<span style="display:flex;gap:9px;margin-top:11px">'
           + '<button class="mini-btn soft" style="flex:1" data-act="toast" data-msg="Kelola cabang '+bb.name.replace('Apotek Alkes ','')+' (simulasi)">Kelola cabang</button>'
-          + '<button class="mini-btn soft" style="flex:1" data-act="toast" data-msg="Reset kata sandi Admin Toko '+bb.name.replace('Apotek Alkes ','')+' (simulasi)">Reset akun toko</button></span></div>';
+          + '<button class="mini-btn soft" style="flex:1" data-act="toast" data-msg="Reset kata sandi staf gerai di Odoo '+bb.name.replace('Apotek Alkes ','')+' (simulasi)">Reset akun toko</button></span></div>';
         }).join('')
       + '<button class="btn ghost" data-act="toast" data-msg="Tambah cabang baru (simulasi prototype)">+ Tambah cabang</button>';
   } else {
-    body='<p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 12px">Promo diatur Admin Pusat dan tampil di aplikasi pembeli sesuai cakupannya.</p>'
+    body='<p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 12px">Promo diatur Super Admin dan tampil di aplikasi pembeli sesuai cakupannya.</p>'
       + S.promos.map(function(pr){
           return '<div class="hist-card"><span style="display:flex;justify-content:space-between;gap:10px;align-items:center">'
           + '<h4 style="flex:1">'+pr.name+'</h4>'+(pr.active?statusPill('selesai'):statusPill('batal'))+'</span>'
@@ -2137,7 +2137,7 @@ function scrOdoo(){
   + '<p>Master produk & harga · stok, batch, ED 27 cabang · riwayat transaksi POS selama ini.</p></div>'
   + '<div class="flow-arrow"><span class="arr">↓</span>dibaca aplikasi baru (sinkron)</div>'
   + '<div class="flow-box" style="background:var(--card);border:1.5px solid var(--line)"><h4>2 · Aplikasi baru</h4>'
-  + '<p><b>Pembeli</b> belanja & melacak pesanan. <b>Kurir internal</b> mengantar lewat halaman web. <b>Pengelola operasional</b> menugaskan kurir, mencatat setoran & refund manual. Konsultasi, tebus resep, booking, dan panel admin lengkap menyusul di Versi 2.0.</p></div>'
+  + '<p><b>Pembeli</b> belanja & melacak pesanan. <b>Kurir internal</b> mengantar lewat halaman web. <b>Pengelola operasional</b> menugaskan kurir, mencatat setoran & refund manual. Konsultasi, tebus resep, booking, dan laporan keuangan menyusul di Versi 2.0.</p></div>'
   + '<div class="flow-arrow"><span class="arr">↓</span>pesanan & pembayaran ditulis balik</div>'
   + '<div class="flow-box" style="background:#714b67;color:#fff"><h4>3 · Kembali ke Odoo</h4>'
   + '<p>Pesanan aplikasi menjadi <b>Sales Order</b>, stok ter-reserved, pembayaran gateway terekonsiliasi. Laporan keuangan tetap satu pintu di Odoo.</p></div>'
@@ -2171,7 +2171,7 @@ function lockedHtml(title, desc, items){
     }).join('')
   + '</div>'
   + '<div class="proto-strip" style="margin-top:16px">'+I.info
-  + '<span>Fitur ini <b>belum termasuk Fase 1 (v1.0)</b> dan belum bisa dipakai di prototype ini. Fase 1 fokus ke pembeli, kurir internal, pengelola operasional terbatas, dan integrasi Odoo existing.</span></div>'
+  + '<span>Fitur ini <b>belum termasuk Fase 1 (v1.0)</b> dan belum bisa dipakai di prototype ini. Fase 1 fokus ke pembeli, kurir internal, Super Admin, dan integrasi Odoo existing.</span></div>'
   + '<button class="btn primary" data-act="root" data-to="beranda">Kembali ke beranda Fase 1</button>'
   + '<div style="height:10px"></div>'
   + '<button class="btn ghost" data-act="root" data-to="katalog">Lihat katalog Fase 1</button>'
@@ -2193,13 +2193,13 @@ function scrLockedLayanan(){
     ['Booking khitan','Booking cek kesehatan','Riwayat layanan kesehatan']);
 }
 function scrLockedAdminPusat(){
-  return lockedHtml('Panel Admin Pusat Lengkap',
-    'Panel Admin Pusat untuk seluruh 27 gerai — master produk/harga, promo, dan laporan keuangan gabungan — direncanakan di Versi 2.0. Di Fase 1 yang ada hanya pengelola operasional terbatas.',
-    ['Master produk & harga','Promo 27 gerai','Laporan keuangan gabungan','Kelola akun Admin Toko']);
+  return lockedHtml('Panel Super Admin Lengkap',
+    'Panel Super Admin untuk seluruh 27 gerai — master produk/harga, promo, dan laporan keuangan gabungan — direncanakan di Versi 2.0. Di Fase 1 yang ada hanya Super Admin.',
+    ['Master produk & harga','Promo 27 gerai','Laporan keuangan gabungan','Kelola akun staf gerai di Odoo']);
 }
 function scrLockedAdminToko(){
-  return lockedHtml('Panel Admin Toko Lengkap',
-    'Panel Admin Toko per gerai — verifikasi resep, booking layanan, dan laporan gerai — direncanakan di Versi 2.0. Di Fase 1 yang ada hanya pengelola operasional terbatas.',
+  return lockedHtml('Panel staf gerai di Odoo Lengkap',
+    'Panel staf gerai di Odoo per gerai — verifikasi resep, booking layanan, dan laporan gerai — direncanakan di Versi 2.0. Di Fase 1 yang ada hanya Super Admin.',
     ['Verifikasi resep gerai','Booking layanan gerai','Laporan keuangan gerai']);
 }
 
@@ -2261,24 +2261,24 @@ function scrKurir(){
           + '<p>'+st.kurir+' · '+st.date+'<br>Status: '+st.status+'</p>'
           + '<p style="margin-top:8px"><b style="color:var(--ink);font-size:14px">'+rp(st.amount)+'</b></p></div>';
         }).join(''):'<div class="empty"><h3>Belum ada setoran</h3></div>')
-      + '<p style="font-size:12px;color:var(--muted);line-height:1.6">Setoran dicatat kurir, lalu diverifikasi pengelola operasional. Data contoh.</p>';
+      + '<p style="font-size:12px;color:var(--muted);line-height:1.6">Setoran dicatat kurir, lalu diverifikasi Super Admin. Data contoh.</p>';
   }
   return head+body+'</div></div>';
 }
 
-/* ================= Pengelola Operasional terbatas — Fase 1 ================= */
+/* ================= Super Admin — Fase 1 ================= */
 function scrPengelola(){
   var tab=S.pengelolaTab;
   var perluKurir=S.assignOrders.filter(function(o){return !o.courier}).length;
   var kurirAktif=S.couriers.filter(function(c){return c.active}).length;
   var setorMenunggu=S.setoran.filter(function(st){return st.status!=='terverifikasi'}).length;
   var refundMenunggu=S.refunds.filter(function(r){return r.status==='menunggu'}).length;
-  var head='<div class="fade-in">'+navTop('Pengelola Operasional',backBtn(),'<span class="badge promo">FASE 1</span>')
-    + largeHead('Pengelola Operasional','Satu akun admin operasional terbatas.')
+  var head='<div class="fade-in">'+navTop('Super Admin',backBtn(),'<span class="badge promo">FASE 1</span>')
+    + largeHead('Super Admin','Satu akun Super Admin.')
     + roleSwitcher('pengelola')
     + '<div class="pad" style="padding-bottom:8px">'
     + '<div class="scope-banner toko">'+I.shield+'<span><b>Terbatas untuk operasional Fase 1:</b> menugaskan kurir internal, mengelola akun kurir, melihat data dasar gerai, mencatat setoran tunai, dan refund manual. '
-    + 'Bukan panel Admin Pusat/Admin Toko lengkap — master produk, harga, promo, dan laporan keuangan masuk Versi 2.0.</span></div>'
+    + 'Bukan panel Super Admin/staf gerai di Odoo lengkap — master produk, harga, promo, dan laporan keuangan masuk Versi 2.0.</span></div>'
     + '<div class="stat-grid">'
     + '<div class="stat"><small>Pesanan perlu kurir</small><b>'+perluKurir+'</b><span class="delta">antar kurir internal</span></div>'
     + '<div class="stat"><small>Kurir aktif</small><b>'+kurirAktif+'</b><span class="delta">dari '+S.couriers.length+' akun kurir</span></div>'
@@ -2317,7 +2317,7 @@ function scrPengelola(){
         + (c.active?'Nonaktifkan akun':'Aktifkan akun')+'</button></span></div>';
       }).join('')
       + '<button class="btn ghost" data-act="courier-add">+ Buat akun kurir</button>'
-      + '<p style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px">Akun kurir dibuat dan dinonaktifkan pengelola operasional. Nama contoh.</p>';
+      + '<p style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px">Akun kurir dibuat dan dinonaktifkan Super Admin. Nama contoh.</p>';
   } else if(tab==='gerai'){
     body='<p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 12px">Data dasar gerai saja (8 dari 27 ditampilkan, contoh). Master produk, harga & stok tetap dikelola di Odoo existing.</p>'
       + BRANCHES.map(function(b){
@@ -2338,7 +2338,7 @@ function scrPengelola(){
           + '</span></div>';
         }).join(''):'<div class="empty"><h3>Belum ada setoran</h3></div>');
   } else {
-    body='<p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 12px">Refund diproses manual oleh pengelola operasional dan dicatat di sini; bukan laporan keuangan (Versi 2.0).</p>'
+    body='<p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 12px">Refund diproses manual oleh Super Admin dan dicatat di sini; bukan laporan keuangan (Versi 2.0).</p>'
       + S.refunds.map(function(r){
           return '<div class="hist-card"><span style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h4>'+r.id+'</h4>'
           + (r.status==='menunggu'?statusPill('proses'):r.status==='disetujui'?statusPill('selesai'):statusPill('batal'))+'</span>'
@@ -3105,7 +3105,7 @@ var SIDE=[
     ['kurir','Login & tugas antar',I.truck,'tugas'],
     ['kurir','Uang tunai & setoran',I.wallet,'setoran']
   ]],
-  ['Pengelola Operasional — Fase 1','Satu akun admin operasional terbatas, bukan panel admin lengkap.',[
+  ['Super Admin — Fase 1','Satu akun Super Admin, bukan laporan keuangan.',[
     ['pengelola','Tugaskan kurir',I.truck,'tugas'],
     ['pengelola','Akun kurir',I.user,'akun'],
     ['pengelola','Data dasar gerai',I.store,'gerai'],
@@ -3119,8 +3119,7 @@ var SIDE=[
     ['konsultasi','Konsultasi dokter internal · V2.0',I.lock],
     ['resep','Tebus resep · V2.0',I.lock],
     ['layanan','Booking khitan & layanan · V2.0',I.lock],
-    ['adminPusat','Panel Admin Pusat & laporan · V2.0',I.lock],
-    ['adminToko','Panel Admin Toko lengkap · V2.0',I.lock]
+    ['layanan','Laporan keuangan · V2.0',I.lock]
   ]]
 ];
 function renderSidebar(){
@@ -3133,9 +3132,9 @@ function renderSidebar(){
     + '<div class="concept-row"><span class="cdot" style="background:var(--red)"></span><span><b>Pembeli</b> — katalog, gerai terdekat, keranjang satu gerai, checkout, lacak & riwayat. Obat wajib resep tidak dapat dipesan di v1.0.</span></div>'
     + '<div class="concept-row"><span class="cdot" style="background:#af52de"></span><span><b>Personalisasi akun Pembeli</b> — profil, alamat pengiriman, gerai favorit 27 gerai, preferensi pembayaran/ambil-antar/bahasa/tampilan, notifikasi, keamanan OTP, kategori & produk favorit. Tersimpan selama sesi demo.</span></div>'
     + '<div class="concept-row"><span class="cdot" style="background:#e07b39"></span><span><b>Kurir Internal</b> — halaman web: tugas antar, status pengantaran, uang tunai & setoran.</span></div>'
-    + '<div class="concept-row"><span class="cdot" style="background:var(--ink)"></span><span><b>Pengelola Operasional</b> — satu akun terbatas: tugaskan kurir, akun kurir, data dasar gerai, setoran, refund manual.</span></div>'
+    + '<div class="concept-row"><span class="cdot" style="background:var(--ink)"></span><span><b>Super Admin</b> — satu akun terbatas: tugaskan kurir, akun kurir, data dasar gerai, setoran, refund manual.</span></div>'
     + '<div class="concept-row"><span class="cdot" style="background:#714b67"></span><span><b>Odoo existing</b> — sumber master, harga & stok 27 gerai; pesanan masuk sebagai Sales Order. Tidak diganti.</span></div>'
-    + '<div class="concept-row"><span class="cdot" style="background:#a1a1a6"></span><span><b>Versi 2.0 (terkunci)</b> — konsultasi dokter internal, tebus resep, booking layanan, panel Admin Pusat/Toko lengkap, laporan keuangan.</span></div>'
+    + '<div class="concept-row"><span class="cdot" style="background:#a1a1a6"></span><span><b>Versi 2.0 (terkunci)</b> — konsultasi dokter internal, tebus resep, booking layanan, laporan keuangan.</span></div>'
     + '</div>'
     + '<p class="side-note">Header beranda memakai hero merah Apotek Alkes; selebihnya gaya iPhone/iOS. Klik layar di HP seperti aplikasi sungguhan, atau lompat antarperan Fase 1 dari daftar ini. Layanan Versi 2.0 tampil terkunci supaya tidak dikira termasuk Fase 1.</p>'
     + SIDE.map(function(g){
@@ -3154,7 +3153,7 @@ function renderSidebar(){
     + '<li>Pengelola menugaskan kurir → kurir internal mengantar → catat tunai → setoran diverifikasi pengelola</li>'
     + '<li>Pengelola: akun kurir, data dasar gerai, refund manual</li>'
     + '<li>Pesanan masuk Odoo existing sebagai Sales Order; master/harga/stok dibaca dari sana</li>'
-    + '<li>Konsultasi, tebus resep, booking & panel admin lengkap: terkunci sebagai Versi 2.0</li></ul>'
+    + '<li>Konsultasi, tebus resep, booking & laporan keuangan: terkunci sebagai Versi 2.0</li></ul>'
     + '<div class="side-foot">Gaya UI iOS dengan warna merek Apotek Alkes (merah–putih–hitam) sebagai tint; ungu khusus menandai Odoo sebagai sistem existing. Nama produk generik, harga, cabang, dan tenaga kesehatan adalah contoh untuk review tampilan & alur — bukan data operasional.</div>';
   sb.querySelectorAll('[data-side]').forEach(function(btn){
     btn.addEventListener('click',function(){
